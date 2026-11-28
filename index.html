@@ -1,0 +1,342 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Riya ❤️</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #210c2d, #542047, #172c3b);
+            color: white;
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            text-align: center;
+            padding: 15px;
+        }
+
+        h1 {
+            color: #ffdf75;
+            text-shadow: 0 0 15px orange;
+            font-size: 28px;
+        }
+
+        /* SUNFLOWER */
+
+        .flower {
+            position: relative;
+            width: 220px;
+            height: 270px;
+            animation: sway 3s infinite alternate ease-in-out;
+            transform-origin: bottom center;
+        }
+
+        @keyframes sway {
+            from { transform: rotate(-5deg); }
+            to { transform: rotate(5deg); }
+        }
+
+        .stem {
+            position: absolute;
+            width: 10px;
+            height: 160px;
+            background: linear-gradient(to right, #176b32, #45bd53);
+            left: 105px;
+            top: 105px;
+            border-radius: 10px;
+            z-index: 0;
+        }
+
+        .leaf {
+            position: absolute;
+            width: 65px;
+            height: 32px;
+            background: #42b653;
+            top: 190px;
+            left: 48px;
+            border-radius: 100% 0 100% 0;
+            transform: rotate(15deg);
+            z-index: 1;
+        }
+
+        .leaf.right {
+            left: 110px;
+            top: 160px;
+            transform: rotate(190deg);
+        }
+
+        /* PETALS */
+
+        #petals {
+            position: absolute;
+            width: 220px;
+            height: 220px;
+            left: 0;
+            top: 0;
+            z-index: 2;
+        }
+
+        .petal {
+            position: absolute;
+            width: 42px;
+            height: 85px;
+            left: 89px;
+            top: 5px;
+            background: linear-gradient(to bottom, #fff176, #ffb300, #ff8800);
+            border-radius: 50%;
+            transform-origin: 50% 105px;
+            transform: rotate(var(--angle)) scale(0);
+            animation: bloom 0.7s ease-out forwards;
+            animation-delay: var(--delay);
+            box-shadow: 0 0 8px rgba(255, 179, 0, 0.5);
+        }
+
+        @keyframes bloom {
+            from {
+                transform: rotate(var(--angle)) scale(0);
+            }
+            to {
+                transform: rotate(var(--angle)) scale(1);
+            }
+        }
+
+        /* FLOWER CENTER */
+
+        .center {
+            position: absolute;
+            width: 88px;
+            height: 88px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #a0522d, #301000);
+            border: 6px dotted #e6a52e;
+            top: 68px;
+            left: 66px;
+            z-index: 3;
+            box-shadow: 0 0 15px #ffb300;
+        }
+
+        /* QUESTION */
+
+       .question {
+    margin-top: 25px;
+    font-size: 25px;
+    font-weight: bold;
+    color: #ffb6d9;
+    text-shadow: 0 0 10px #ff4081;
+    position: relative;
+    z-index: 5;
+}
+        .buttons {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 25px;
+            margin-top: 25px;
+            min-height: 65px;
+        }
+
+        button {
+            border: none;
+            border-radius: 30px;
+            padding: 14px 30px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        #yes {
+            background: #ff4081;
+            color: white;
+            box-shadow: 0 0 15px #ff4081;
+        }
+
+        #yes:hover {
+            transform: scale(1.12);
+        }
+
+        #no {
+            background: white;
+            color: #e91e63;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* LOVE MESSAGE */
+
+        #message {
+            margin-top: 25px;
+            font-size: 25px;
+            color: #ffb6d9;
+            font-weight: bold;
+            display: none;
+            text-shadow: 0 0 15px #ff4081;
+            animation: appear 1s ease;
+        }
+
+        @keyframes appear {
+            from { opacity: 0; transform: scale(0.5); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* FLOATING HEARTS */
+
+        .heart {
+            position: fixed;
+            bottom: -30px;
+            animation: float 5s linear forwards;
+            pointer-events: none;
+            z-index: 20;
+        }
+
+        @keyframes float {
+            to {
+                transform: translateY(-110vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        @media(max-height: 650px) {
+            .flower {
+                transform: scale(0.8);
+                margin-top: -20px;
+                margin-bottom: -30px;
+            }
+
+            h1 {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>A Special Flower For You 🌻</h1>
+
+<div class="flower">
+    <div class="stem"></div>
+    <div class="leaf"></div>
+    <div class="leaf right"></div>
+
+    <div id="petals"></div>
+
+    <div class="center"></div>
+</div>
+
+<div class="question" id="question">
+    Riya, Do You Love Me? ❤️
+</div>
+
+<div class="buttons">
+    <button id="yes" onclick="sayYes()">YES ❤️</button>
+    <button id="no">NO 🙈</button>
+</div>
+
+<div id="message">
+    YAYYYYY! ❤️🥹
+    <br><br>
+    I LOVE YOU RIYA! 🌻
+    <br>
+    You are my favourite person! 💕
+</div>
+
+<script>
+
+    /* CREATE 16 SUNFLOWER PETALS */
+
+    const petals = document.getElementById("petals");
+
+    for (let i = 0; i < 16; i++) {
+
+        const p = document.createElement("div");
+
+        p.className = "petal";
+
+        p.style.setProperty("--angle", `${i * 22.5}deg`);
+
+        p.style.setProperty("--delay", `${i * 0.12}s`);
+
+        petals.appendChild(p);
+    }
+
+
+    /* RUNAWAY NO BUTTON */
+
+    const no = document.getElementById("no");
+
+    function moveNo() {
+
+        const maxX = window.innerWidth - no.offsetWidth - 20;
+        const maxY = window.innerHeight - no.offsetHeight - 20;
+
+        no.style.position = "fixed";
+
+        no.style.left = Math.max(10, Math.random() * maxX) + "px";
+
+        no.style.top = Math.max(10, Math.random() * maxY) + "px";
+    }
+
+    no.addEventListener("mouseenter", moveNo);
+
+    no.addEventListener("touchstart", function(e) {
+        e.preventDefault();
+        moveNo();
+    });
+
+
+    /* WHEN YES IS CLICKED */
+
+    function sayYes() {
+
+        document.getElementById("message").style.display = "block";
+
+        document.getElementById("question").innerHTML =
+            "I KNEW IT! YOU LOVE ME! 🥹❤️";
+
+        no.style.display = "none";
+
+        document.getElementById("yes").style.display = "none";
+
+        for (let i = 0; i < 60; i++) {
+            setTimeout(createHeart, i * 60);
+        }
+    }
+
+
+    /* FLOATING HEART EFFECT */
+
+    function createHeart() {
+
+        const heart = document.createElement("div");
+
+        heart.className = "heart";
+
+        heart.innerHTML = ["❤️", "💕", "💖", "🌻", "💗"][
+            Math.floor(Math.random() * 5)
+        ];
+
+        heart.style.left = Math.random() * 100 + "vw";
+
+        heart.style.fontSize = (20 + Math.random() * 25) + "px";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 5000);
+    }
+
+</script>
+
+</body>
+</html>
